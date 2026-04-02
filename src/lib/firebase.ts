@@ -14,11 +14,21 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+let app;
+try {
+  if (firebaseConfig.apiKey) {
+    app = initializeApp(firebaseConfig);
+    console.log("🌌 AstraVibe: Cosmic Engine Ignited (Firebase Ready)");
+  } else {
+    console.warn("⚠️ AstraVibe: Missing Firebase API Key - Falling back to local offline mode.");
+  }
+} catch (error) {
+  console.error("❌ AstraVibe: Failed to ignite cosmic engine:", error);
+}
 
-// Initialize Firebase services
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Initialize Firebase services safely
+export const auth = app ? getAuth(app) : ({} as any);
+export const db = app ? getFirestore(app) : ({} as any);
 
 // Authentication Providers
 export const googleProvider = new GoogleAuthProvider();
